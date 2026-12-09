@@ -49,8 +49,8 @@ The following table lists the identified risks, their likelihood and impact, why
 | The price range updates incorrectly when a shopper performs a search. | Medium | Medium | An incorrectly updated price range may confuse shoppers and interfere with their ability to filter the search results. | Search for a product and observe whether the price range updates correctly to reflect the search results, if this is the expected behaviour. |
 | Searching with uppercase or lowercase letters produces inconsistent results. | Medium | Medium | Shoppers may fail to find products because of how they enter the search term. | Search for the same product using uppercase, lowercase and mixed-case letters, then compare the results. |
 | Searching for a product that does not exist displays an unclear response. | Medium | Low | Shoppers may not understand why no products are displayed or what they should do next. | Search for a product name that does not exist and verify that a clear no-results message appears. |
+
 ## 5. Scenarios
-## Test Scenarios
 
 The following scenarios will be used to verify product search, price filtering, sorting, out-of-stock products, category filtering and interactions between filters.
 
