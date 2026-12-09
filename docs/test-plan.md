@@ -127,4 +127,8 @@ System testing will be considered complete when the following conditions have be
 - SHIP WITH KNOWN RISKS: Remaining defects are documented, business owners are informed, and the associated risks are understood and accepted.
 - HOLD: Unresolved critical or medium-severity defects remain without an agreed resolution or risk acceptance.
 - HOLD: High- or medium-priority requirements within the agreed scope have not been tested.
+<<<<<<< HEAD
 - HOLD: Test results are insufficient to determine whether the application meets the agreed requirements.
+=======
+- HOLD: Test results are insufficient to determine whether the application meets the agreed requirements.
+>>>>>>> c9f85b9 (Add Playwright GitHub Actions workflow)

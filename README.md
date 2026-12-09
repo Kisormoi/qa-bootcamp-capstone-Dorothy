@@ -1,6 +1,6 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp Capstone - Dorothy
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+This repository contains my QA Bootcamp Capstone project. It brings together the skills and practical experience gained throughout the QA bootcamp.
 
 - TypeScript
 - Playwright (UI testing)
@@ -24,8 +24,8 @@ Run these steps in order from a terminal.
 1. Clone the repo and open the folder:
 
    ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
+   git clone <https://github.com/Kisormoi/qa-bootcamp-capstone-Dorothy>
+   cd qa-bootcamp-capstone-Dorothy
    ```
 
 2. Install the dependencies:
