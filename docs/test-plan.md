@@ -122,9 +122,9 @@ The following test data will be required:
 
 System testing will be considered complete when the following conditions have been met:
 
-- All high- and medium-priority requirements within the agreed test scope have been tested.
-- No unresolved critical- or medium-severity defects remain without an agreed resolution or risk acceptance.
-- Business owners have been notified of any remaining defects and understand the risks and limitations of the current release.
-- All defects identified during testing have been recorded in the defect management tool with sufficient supporting evidence.
-- Test execution results, including passed, failed and blocked scenarios, have been documented.
-
+-- SHIP: All high- and medium-priority requirements within scope have been tested, with no unresolved critical- or medium-severity defects.
+- SHIP: Test results are documented, and all identified defects are recorded with supporting evidence.
+- SHIP WITH KNOWN RISKS: Remaining defects are documented, business owners are informed, and the associated risks are understood and accepted.
+- HOLD: Unresolved critical or medium-severity defects remain without an agreed resolution or risk acceptance.
+- HOLD: High- or medium-priority requirements within the agreed scope have not been tested.
+- HOLD: Test results are insufficient to determine whether the application meets the agreed requirements.
