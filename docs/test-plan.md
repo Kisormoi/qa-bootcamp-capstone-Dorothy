@@ -1,14 +1,14 @@
 ## 1. Scope 
 This test plan covers:
-- 
-    1. Product search: Verify shoppers can find products using full and partial product names, search with uppercase and lowercase letters.
-    2. Price filters: Verify that shoppers can filter products by price and the displayed products fall within the selected range.
-    3. Sorting: Verify that products are displayed in correct order when sorting by price from Lowest to highest and highest to lowest and also when  sorting names in ascending(A - Z ) and descending(Z-A) order
-    4. Out-of-stock products: Verify that out-of-stock appear in catalogue and are clearly indicated.
-    5. Category filter: Verify products are assigned to correct categories and can be found when browsing by  category.
-    6. Pagination and sorting: Verify what happens when shoppers change the sorting order while viewing another page of products
-    7. Search and price filter: Verify whether price range updates correctly when shopper searches fo a product.
-    8. No search results: Verify correct message displayed when shopper searches for a product that does not exist.
+ 1. Product search: Verify shoppers can find products using full and partial product names, search with uppercase and lowercase letters.
+ 2. Price filters: Verify that shoppers can filter products by price and the displayed products fall within the selected range.
+ 3. Sorting: Verify that products are displayed in correct order when sorting by price from Lowest to highest and highest to lowest and also when  sorting names in ascending(A - Z ) and descending(Z-A) order
+ 4. Out-of-stock products: Verify that out-of-stock appear in catalogue and are clearly identified.
+ 5.  Category filter: Verify products are assigned to correct categories and can be found when browsing by  category.
+ 6.  Pagination and sorting: Verify what happens when shoppers change the sorting order while viewing another page of products
+ 7.  Search and price filter: Verify whether price range updates correctly when shopper searches fo a product.
+ 8.  No search results: Verify correct message displayed when shopper searches for a product that does not exist.
+    
 Testing will focus on observable functional behaviour through the user interface and relevant product API endpoints.
 
 ## 2. Exclusions
@@ -23,18 +23,17 @@ The following features are excluded from the test:
 ## 3. Assumptions
 
 The following points are the assumptions untill confirmed by the product owner or documented in requirements:
-   - 
-    1. Search is case insensitive searching for “PLIERS”, “pliers”,”PLIerS” should return the same results
-    2. Entering part of product name such as “Pl” should return matching products.
-    3. Available price range should reflect the products returned by the search
-    4. Changing the sorting order result should return to the first page to avoid sdisplaying results in wrong page.
-    5. Every product is assigned to atleast one category
-    6. When products do not match the search a clear message should be displayed informing shoppers no products were found
-    7. Search should return products whenever the search term appears anywhere within the product name, including in the middle of a word
-    8. Out-of-stock products remain visible in search and filtered results, with their availability status clearly indicated.
-    9. The system prevents shoppers from applying a price range where the minimum price exceeds the maximum price and provide a clear validation message.
-    10. The minimum and maximum prices are inclusive in price range filter
-    11. search and price filters are applied together, the displayed products  satisfy both criteria
+ 1. Search is case insensitive searching for “PLIERS”, “pliers”,”PLIerS” should return the same results
+ 2. Entering part of product name such as “Pl” should return matching products.
+ 3. Available price range should reflect the products returned by the search
+ 4. Changing the sorting order result should return to the first page to avoid displaying results in wrong page.
+ 5. Every product is assigned to atleast one category
+ 6. When products do not match the search a clear message should be displayed informing shoppers no products were found
+ 7. Search should return products whenever the search term appears anywhere within the product name, including in the middle of a word
+ 8. Out-of-stock products remain visible in search and filtered results, with their availability status clearly indicated.
+ 9. The system prevents shoppers from applying a price range where the minimum price exceeds the maximum price and provide a clear validation message.
+ 10. The minimum and maximum prices are inclusive in price range filter
+ 11. search and price filters are applied together, the displayed products  satisfy both criteria
 
 ## 4. Risks
 
@@ -120,8 +119,6 @@ The following test data will be required:
 | Test Duration | Three days. |
 
 ## 7. Release criteria
-
-## System Test Completion Criteria
 
 System testing will be considered complete when the following conditions have been met:
 
