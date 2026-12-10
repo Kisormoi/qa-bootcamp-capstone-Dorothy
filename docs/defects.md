@@ -14,8 +14,6 @@
 - **Evidence:** TS-017.png
 - **Severity:** Medium – The category filter does not return accurate results, making it difficult for customers to find products within their chosen category.
 
----
-
 ## Defect 002: Minimum price resets after performing a product search
 
 - **Where:** Product catalogue – Price range filter and product search.
@@ -31,7 +29,6 @@
 - **Evidence:** TS-022.png
 - **Severity:** Medium – The application does not retain the selected filter when search is performed. This affects combined search and filtering functionality and may result in incorrect product results.
 
----
 
 ## Defect 003: Searching using middle characters of a product name returns no results
 
