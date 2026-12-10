@@ -5,7 +5,7 @@ test.use({
     baseURL: process.env.TOOLSHOP_API_URL
 });
 
-test('Scenario 6: Sort products by price from lowest to highest', async({request}) => {
+test('TS-006: Sort products by price from lowest to highest', async({request}) => {
 
      const sortPageApi = new SortPageApi(request);
 

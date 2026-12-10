@@ -1,7 +1,7 @@
 import {test, expect } from '@playwright/test';
 import { SearchPage } from '../pages/SearchPage';
 
-test('Scenario 1: Search using the full name of an existing product', async ({ page }) => {
+test('TS-001: Search using the full name of an existing product', async ({ page }) => {
     const searchPage = new SearchPage(page);
 
     // open the application using the configured base URL
