@@ -1,6 +1,6 @@
 # Defect Reports – Toolshop Release 2.4
 
-## Defect 001: Category filter displays unrelated products
+## Defect 001: Category filter displays unrelated products*
 
 - **Where:** Category filter.
 - **Environment:** Windows desktop, Chrome (version 158); 10 December 2026; https://practicesoftwaretesting.com/
