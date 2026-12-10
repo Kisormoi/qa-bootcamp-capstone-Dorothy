@@ -23,17 +23,13 @@ The following features are excluded from the test:
 ## 3. Assumptions
 
 The following points are the assumptions untill confirmed by the product owner or documented in requirements:
- 1. Search is case insensitive searching for “PLIERS”, “pliers”,”PLIerS” should return the same results
- 2. Entering part of product name such as “Pl” should return matching products.
- 3. Available price range should reflect the products returned by the search
- 4. Changing the sorting order result should return to the first page to avoid displaying results in wrong page.
- 5. Every product is assigned to atleast one category
- 6. When products do not match the search a clear message should be displayed informing shoppers no products were found
- 7. Search should return products whenever the search term appears anywhere within the product name, including in the middle of a word
- 8. Out-of-stock products remain visible in search and filtered results, with their availability status clearly indicated.
- 9. The system prevents shoppers from applying a price range where the minimum price exceeds the maximum price and provide a clear validation message.
- 10. The minimum and maximum prices are inclusive in price range filter
- 11. search and price filters are applied together, the displayed products  satisfy both criteria
+ 
+ 1. Changing the sorting order result should return to the first page to avoid displaying results in wrong page.
+ 2. Every product is assigned to atleast one category
+ 3. Out-of-stock products remain visible in search and filtered results, with their availability status clearly indicated.
+ 4. The system prevents shoppers from applying a price range where the minimum price exceeds the maximum price and provide a clear validation message.
+ 
+
 
 ## 4. Risks
 
@@ -127,8 +123,13 @@ System testing will be considered complete when the following conditions have be
 - SHIP WITH KNOWN RISKS: Remaining defects are documented, business owners are informed, and the associated risks are understood and accepted.
 - HOLD: Unresolved critical or medium-severity defects remain without an agreed resolution or risk acceptance.
 - HOLD: High- or medium-priority requirements within the agreed scope have not been tested.
-<<<<<<< HEAD
 - HOLD: Test results are insufficient to determine whether the application meets the agreed requirements.
-=======
-- HOLD: Test results are insufficient to determine whether the application meets the agreed requirements.
->>>>>>> c9f85b9 (Add Playwright GitHub Actions workflow)
+
+## 8. Manual Test Execution Results
+
+| No. | Scenario | Actual Result | Status | Evidence |
+|---:|---|---|---|---|
+| 8 | Sort products by price from highest to lowest. | Products were displayed in descending order of price. | PASS | TS-008 |
+| 9 | Sort product names from A–Z. | Products were displayed in alphabetical ascending order. | PASS | TS-009 |
+| 10 | Sort product names from Z–A. | Products were displayed in alphabetical descending order. | PASS | TS-010 |
+| 11 | Select a category and inspect the displayed products. | Only products belonging to the selected category were displayed. | PASS | TS-011 |
