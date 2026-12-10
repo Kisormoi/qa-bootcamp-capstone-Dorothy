@@ -39,7 +39,7 @@
   2. Enter middle characters of an existing product name in the search field. Test data: "ombinat"
   3. Perform the search.
   4. view the displayed results.
-- **Expected:** Products matching the entered search term should be displayed (source: Product owner answer; interpretation that partial search includes middle characters).
+- **Expected:** Products matching the entered search term should be displayed (source: Product owner answer).
 - **Actual:** No products are displayed, even though the search term consists of characters from an existing product name.
 - **Evidence:** TS-024.png
 - **Severity:** Medium – Shoppers may fail to find existing products when they search using characters from the middle of a product name rather than the beginning.
