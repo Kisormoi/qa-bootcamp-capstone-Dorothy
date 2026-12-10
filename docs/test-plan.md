@@ -50,31 +50,32 @@ The following table lists the identified risks, their likelihood and impact, why
 
 The following scenarios will be used to verify product search, price filtering, sorting, out-of-stock products, category filtering and interactions between filters.
 
-| No. | **Scenario** | **Expected Result** | **Expected Result Source** |
-|---:|---|---|---|
-| 1 | Search using the full name of an existing product. | The matching product should be displayed. | The brief |
-| 2 | Search using part of an existing product name. | Products matching the partial search term are displayed. | Assumption – to confirm with Product Owner |
-| 3 | Search using a lowercase product name. | Matching products are displayed regardless of letter casing. | Assumption – to confirm with Product Owner |
-| 4 | Search using an uppercase product name. | Matching products are displayed regardless of letter casing. | Assumption – to confirm with Product Owner |
-| 5 | Search using a product name that does not exist. | No products should be displayed. | Assumption – to confirm with Product Owner |
-| 6 | Search using an empty search field. | The application handles the empty search without displaying errors. | Assumption – to confirm with Product Owner |
-| 7 | Filter products using a valid minimum and maximum price. | Only products within the selected price range are displayed. | The brief |
-| 8 | Set a minimum price higher than the maximum price. | The application prevents the invalid range or displays a clear error message. | Assumption – to confirm with Product Owner |
-| 9 | Filter using a price range where no products exist. | No products are displayed, and the application handles the empty result correctly. | Assumption – to confirm with Product Owner |
-| 10 | Set the maximum price to the lowest available product price. | Products within the selected price range are displayed. | Assumption – to confirm with Product Owner |
-| 11 | Sort products by price from lowest to highest. | Products are displayed in ascending order of price. | The brief |
-| 12 | Sort products by price from highest to lowest. | Products are displayed in descending order of price. | The brief |
-| 13 | Sort product names from A–Z. | Products are displayed in alphabetical ascending order. | The brief |
-| 14 | Sort product names from Z–A. | Products are displayed in alphabetical descending order. | The brief |
-| 15 | Sort products where two or more products have the same price. | Products with equal prices are displayed without being excluded or incorrectly reordered. | Assumption – to confirm with Product Owner |
-| 16 | Browse the catalogue containing an out-of-stock product. | The out-of-stock product appears in the catalogue. | Assumption – to confirm with Product Owner |
-| 17 | Select a category and inspect the displayed products. | No products unrelated to the selected category are displayed. | The brief |
-| 18 | Select a category containing no products. | No products are displayed, and the application handles the selection correctly. | Assumption – to confirm with Product Owner |
-| 19 | Clear the selected category filter. | Products from all categories are displayed. | Assumption – to confirm with Product Owner |
-| 20 | Navigate to page two and change sorting from lowest to highest price. | Products are displayed according to the selected price sorting order. | Assumption – to confirm with Product Owner |
-| 21 | Navigate to another page and change sorting from A–Z to Z–A. | Products are displayed according to the selected alphabetical sorting order. | Assumption – to confirm with Product Owner |
-| 22 | Apply a price range and then search for an existing product. | Only products matching the search term and falling within the selected price range are displayed. | Assumption – to confirm with Product Owner |
-| 23 | Search for a product and then apply a price range. | Only matching products within the selected price range are displayed. | Assumption – to confirm with Product Owner |
+| **ID** | **Scenario** | **Expected Result** | **Expected Result Source** | **Automated/Manual Testing** | **Actual Results** | **Execution Results** | **Evidence** |
+|---|---|---|---|---|---|---|---|
+| TS-001 | Search using the full name of an existing product. | The matching product should be displayed. | The brief | Automated | Matching products are displayed. | Pass | |
+| TS-002 | Search using part of an existing product name. | Products matching the partial search term are displayed. | Product Owner answer | Automated | Products matching the partial search term are displayed. | Pass | |
+| TS-003 | Search using a lowercase product name. | Matching products are displayed regardless of letter casing. | Product Owner answer | Automated | Matching products are displayed regardless of letter casing. | Pass | |
+| TS-004 | Search using an uppercase product name. | Matching products are displayed regardless of letter casing. | Product Owner answer | Automated | Matching products are displayed regardless of letter casing. | Pass | |
+| TS-005 | Search using a product name that does not exist. | No products should be displayed, and a clear message should appear when no matching product exists. | Product Owner answer | Automated | No products are displayed. | Pass | |
+| TS-011 | Search using an empty search field. | The application handles an empty search correctly and displays the full catalogue. | Product Owner answer | Manual | The full catalogue is displayed. | Pass | TS-011.png |
+| TS-007 | Filter products using a valid minimum and maximum price. | Only products within the selected price range are displayed. | The brief | Manual | Products within the selected price range are displayed. | Pass | TS-007.png |
+| TS-008 | Set a minimum price higher than the maximum price. | The minimum and maximum price values should automatically swap, so the lower value becomes the minimum and the higher value becomes the maximum. | Assumption – awaiting Product Owner confirmation | Manual | The minimum and maximum price values automatically swap. | Pass | TS-008.png |
+| TS-009 | Filter using a price range where no products exist. | No products are displayed, and the application handles the empty result correctly. | Product Owner answer | Manual | No products are displayed. | Pass | TS-009.png |
+| TS-010 | Set the maximum price to the lowest available product price. | Products within the selected price range are displayed. | The brief | Manual | The product within the selected range is displayed. | Pass | TS-010.png |
+| TS-006 | Sort products by price from lowest to highest. | Products are displayed in ascending order of price. | The brief | Automated | Products are displayed in ascending order of price. | Pending | |
+| TS-012 | Sort products by price from highest to lowest. | Products are displayed in descending order of price. | The brief | Manual | Products are displayed in descending order of price. | Pass | TS-012.png |
+| TS-013 | Sort product names from A–Z. | Products are displayed in alphabetical ascending order. | The brief | Manual | Products are displayed in alphabetical ascending order. | Pass | TS-013.png |
+| TS-014 | Sort product names from Z–A. | Products are displayed in alphabetical descending order. | The brief | Manual | Products are displayed in alphabetical descending order. | Pass | TS-014.png |
+| TS-015 | Sort products where two or more products have the same price. | Products with equal prices are displayed without being excluded or incorrectly reordered. | Tester assumption – pending Product Owner confirmation | Manual | Products with equal prices are displayed without being excluded and are correctly ordered. | Pass | TS-015.png |
+| TS-016 | Browse the catalogue containing an out-of-stock product. | The out-of-stock product appears in the catalogue. | Assumption – awaiting Product Owner confirmation | Manual | The out-of-stock product appears in the catalogue. | Pass | TS-016.png |
+| TS-017 | Select a category and inspect the displayed products. | No products unrelated to the selected category are displayed. | The brief | Manual | Some displayed products are not related to the selected category. | Fail | TS-017.png |
+| TS-018 | Select a category containing no products. | A clear message is displayed when a category has no products. | Product Owner answer | Manual | No products are displayed, and a clear message appears. | Pass | TS-018.png |
+| TS-019 | Clear the selected category filter. | Products from all categories are displayed. | Product Owner answer | Manual | Products from all categories are displayed. | Pass | TS-019.png |
+| TS-020 | Navigate to page two and change sorting from lowest to highest price. | Products are displayed according to the selected price sorting order. | Assumption – awaiting Product Owner confirmation | Manual | Products are displayed according to the selected price sorting order. | Pass | TS-020.png |
+| TS-021 | Navigate to another page and change sorting from A–Z to Z–A. | Products are displayed according to the selected alphabetical sorting order. | Assumption – awaiting Product Owner confirmation | Manual | Products are displayed according to the selected alphabetical sorting order. | Pass | TS-021.png |
+| TS-022 | Apply a price range and then search for an existing product. | The displayed products should match the search term and fall within the selected price range. | Product Owner answer | Manual | When a price range below 100 is selected, the minimum price automatically resets to 100 after performing a product search. | Fail | TS-022.png |
+| TS-023 | Search for a product and then apply a price range. | Only matching products within the selected price range are displayed. | Product Owner answer | Manual | The displayed products match the search term and selected price range. | Pass | TS-023.png |
+| TS-024 | Search using middle characters of a product name. | Products matching the search term are displayed. | Product Owner answer | Manual | No products are displayed. | Fail | TS-024.png |
 
 
 ## 6. Test data and environment
@@ -125,11 +126,3 @@ System testing will be considered complete when the following conditions have be
 - HOLD: High- or medium-priority requirements within the agreed scope have not been tested.
 - HOLD: Test results are insufficient to determine whether the application meets the agreed requirements.
 
-## 8. Manual Test Execution Results
-
-| No. | Scenario | Actual Result | Status | Evidence |
-|---:|---|---|---|---|
-| 8 | Sort products by price from highest to lowest. | Products were displayed in descending order of price. | PASS | TS-008 |
-| 9 | Sort product names from A–Z. | Products were displayed in alphabetical ascending order. | PASS | TS-009 |
-| 10 | Sort product names from Z–A. | Products were displayed in alphabetical descending order. | PASS | TS-010 |
-| 11 | Select a category and inspect the displayed products. | Only products belonging to the selected category were displayed. | PASS | TS-011 |
