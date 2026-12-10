@@ -1,7 +1,10 @@
-# QA Bootcamp Capstone - Dorothy 
+# QA Bootcamp Capstone - Dorothy
 
 This repository contains my QA Bootcamp Capstone project. It brings together the skills and practical experience gained throughout the QA bootcamp.
 
+The project focuses on testing the Toolshop product search, filtering and sorting functionality using UI and API testing.
+
+## Technologies
 - TypeScript
 - Playwright (UI testing)
 - Postman (API testing)
@@ -46,9 +49,17 @@ Run these steps in order from a terminal.
    cp .env.example .env
    ```
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+  The .env file contains:
 
-5. Check that your setup works:
+  - TOOLSHOP_URL: Toolshop website URL.
+
+  - TOOLSHOP_API_URL: Toolshop API URL.
+
+Only change these values if required.
+
+Important: Never commit .env to Git. It is listed in .gitignore to protect your local configuration and secrets.
+
+5. Check the setup
 
    ```bash
    npm run check
