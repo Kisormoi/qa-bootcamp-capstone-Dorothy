@@ -1,20 +1,20 @@
-# Defect Reports – Toolshop Release 2.4
+## Defect Reports – Toolshop Release 2.4
 
-## Defect 001: Category filter displays unrelated products*
+### Defect 001: Category filter displays unrelated products*
 
 - **Where:** Category filter.
 - **Environment:** Windows desktop, Chrome (version 158); 10 December 2026; https://practicesoftwaretesting.com/
 - **Steps to repeat:**
   1. Open the Toolshop website.
   2. Navigate to the product catalogue.
-  3. Select a product category.
+  3. Select a product category.Test data: Category: "Hand tools" , sub-category : "Hand Saw"
   4. view the displayed products.
 - **Expected:** Only products belonging to the selected category should be displayed (source: Capstone brief).
 - **Actual:** Some displayed products are not related to the selected category.
 - **Evidence:** TS-017.png
 - **Severity:** Medium – The category filter does not return accurate results, making it difficult for shoppers to find products within their chosen category.
 
-## Defect 002: Maximum price resets after performing a product search
+### Defect 002: Maximum price resets after performing a product search
 
 - **Where:** Price range filter and product search.
 - **Environment:** Windows desktop, Chrome (version 158); 10 December 2026; https://practicesoftwaretesting.com/
@@ -30,7 +30,7 @@
 - **Severity:** Medium – The application does not retain the selected filter when search is performed. This affects combined search and filtering functionality and may result in incorrect product results.
 
 
-## Defect 003: Searching using middle characters of a product name returns no results
+### Defect 003: Searching using middle characters of a product name returns no results
 
 - **Where:** Search field.
 - **Environment:** Windows desktop, Chrome (version 158); 10 December 2026; https://practicesoftwaretesting.com/
