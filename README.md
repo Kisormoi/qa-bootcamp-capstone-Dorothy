@@ -1,4 +1,4 @@
-# QA Bootcamp Capstone - Dorothy (Fresh Clone)
+# QA Bootcamp Capstone - Dorothy 
 
 This repository contains my QA Bootcamp Capstone project. It brings together the skills and practical experience gained throughout the QA bootcamp.
 
