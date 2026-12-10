@@ -14,7 +14,7 @@
 - **Evidence:** TS-017.png
 - **Severity:** Medium – The category filter does not return accurate results, making it difficult for shoppers to find products within their chosen category.
 
-## Defect 002: Minimum price resets after performing a product search
+## Defect 002: Miximum price resets after performing a product search
 
 - **Where:** Product catalogue – Price range filter and product search.
 - **Environment:** Windows desktop, Chrome (version 158); 10 December 2026; https://practicesoftwaretesting.com/
