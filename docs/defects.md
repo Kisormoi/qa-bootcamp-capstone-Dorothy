@@ -12,7 +12,7 @@
 - **Expected:** Only products belonging to the selected category should be displayed (source: Capstone brief).
 - **Actual:** Some displayed products are not related to the selected category.
 - **Evidence:** TS-017.png
-- **Severity:** Medium – The category filter does not return accurate results, making it difficult for customers to find products within their chosen category.
+- **Severity:** Medium – The category filter does not return accurate results, making it difficult for shoppers to find products within their chosen category.
 
 ## Defect 002: Minimum price resets after performing a product search
 
@@ -42,5 +42,5 @@
 - **Expected:** Products matching the entered search term should be displayed (source: Product owner answer; interpretation that partial search includes middle characters).
 - **Actual:** No products are displayed, even though the search term consists of characters from an existing product name.
 - **Evidence:** TS-024.png
-- **Severity:** Medium – Customers may fail to find existing products when they search using characters from the middle of a product name rather than the beginning.
+- **Severity:** Medium – Shoppers may fail to find existing products when they search using characters from the middle of a product name rather than the beginning.
 
