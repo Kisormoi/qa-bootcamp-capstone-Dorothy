@@ -23,5 +23,6 @@ export class SearchPage{
     async getProductNames(): Promise<string[]> {
         return await this.productNames.allTextContents();
     }
+    
 
 }

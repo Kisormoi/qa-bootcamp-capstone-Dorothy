@@ -13,12 +13,9 @@
 - **Actual:** Some displayed products are not related to the selected category.
 - **Evidence:** TS-017.png
 - **Severity:** Medium – The category filter does not return accurate results, making it difficult for shoppers to find products within their chosen category.
-<<<<<<< HEAD
-=======
 - **Workaround:** Use the product search to find the required product instead of relying only on category filtering.
->>>>>>> 1d984e8 (Added release-recommendation and updated defect.md with workaround)
 
-### Defect 002: Maximum price resets after performing a product search
+### Defect 002: Maximum price range resets to 100 after performing a product search when price range is set to less than 100
 
 - **Where:** Price range filter and product search.
 - **Environment:** Windows desktop, Chrome (version 158); 10 December 2026; https://practicesoftwaretesting.com/
@@ -36,11 +33,6 @@
 
 ### Defect 003: Searching using middle characters of a product name returns no results
 
-<<<<<<< HEAD
-### Defect 003: Searching using middle characters of a product name returns no results
-
-=======
->>>>>>> 1d984e8 (Added release-recommendation and updated defect.md with workaround)
 - **Where:** Search field.
 - **Environment:** Windows desktop, Chrome (version 158); 10 December 2026; https://practicesoftwaretesting.com/
 - **Steps to repeat:**
@@ -52,8 +44,4 @@
 - **Actual:** No products are displayed, even though the search term consists of characters from an existing product name.
 - **Evidence:** TS-024.png
 - **Severity:** Medium – Shoppers may fail to find existing products when they search using characters from the middle of a product name rather than the beginning.
-<<<<<<< HEAD
-
-=======
 - **Workaround:** Search using the beginning of the product name or the full product name.
->>>>>>> 1d984e8 (Added release-recommendation and updated defect.md with workaround)

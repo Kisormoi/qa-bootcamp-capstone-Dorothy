@@ -27,7 +27,7 @@ The following points are the assumptions untill confirmed by the product owner o
  1. Changing the sorting order result should return to the first page to avoid displaying results in wrong page.
  2. Every product is assigned to atleast one category
  3. Out-of-stock products remain visible in search and filtered results, with their availability status clearly indicated.
- 4. The system prevents shoppers from applying a price range where the minimum price exceeds the maximum price and provide a clear validation message.
+ 4. When the minimum price exceeds the maximum price, the system automatically swaps the values so that the lower value becomes the minimum and the higher value becomes the maximum. This behaviour was observed during testing and is awaiting Product Owner confirmation.
  
 
 
@@ -36,15 +36,16 @@ The following points are the assumptions untill confirmed by the product owner o
 The following table lists the identified risks, their likelihood and impact, why they matter to shoppers and the test ideas I will use to investigate them.
 
 | **Risk** | **Likelihood** | **Impact** | **Why** | **A Test Idea** |
-|---|---|---|---|---|
-| Search returns incorrect products that are not related to the search term. | Medium | High | Shoppers may fail to find the products they want, resulting in lost sales for the business and a poor shopping experience. | Search for an existing product and verify that the returned product names are relevant to the search term. |
-| Sorting displays products in the wrong order. | Medium | High | Shoppers may find it difficult to identify the cheapest or most expensive products. | Sort products by price in ascending and descending order, then verify that they are displayed in the correct price order. |
-| Price filters return products outside the selected price range. | Medium | High | Shoppers may see products that do not match their budget and may become discouraged from making a purchase. | Select a price range and verify that all displayed products fall within the selected range. |
-| Out-of-stock products appear without being clearly identified. | Medium | High | Shoppers may try to purchase unavailable products, leading to frustration and potential lost sales for the business. | Search for or filter products and check whether out-of-stock items are clearly identified. |
-| Products are not categorised or are assigned to incorrect categories. | Medium | Medium | Shoppers may fail to find products when browsing by category, reducing product visibility. | Check that products are assigned to the correct categories and identify any products that have no category. |
-| The price range updates incorrectly when a shopper performs a search. | Medium | Medium | An incorrectly updated price range may confuse shoppers and interfere with their ability to filter the search results. | Search for a product and observe whether the price range updates correctly to reflect the search results, if this is the expected behaviour. |
-| Searching with uppercase or lowercase letters produces inconsistent results. | Medium | Medium | Shoppers may fail to find products because of how they enter the search term. | Search for the same product using uppercase, lowercase and mixed-case letters, then compare the results. |
-| Searching for a product that does not exist displays an unclear response. | Medium | Low | Shoppers may not understand why no products are displayed or what they should do next. | Search for a product name that does not exist and verify that a clear no-results message appears. |
+| Ranking | Risk | Likelihood | Impact | Why | A Test Idea |
+|---|---|---|---|---|---|
+| 1 | Search returns incorrect products not related to the search | Medium | High | Search results depend on matching the shopper's search term. Incorrect matching could prevent shoppers from finding products. | Search for an existing product and verify that the returned product names match the search term. |
+| 2 | Price filter returns products outside the selected price range | Medium | High | Search and price filtering do not behave consistently depending on which is applied first. Testing has already revealed an issue with this interaction. | Select a price range and verify that the displayed products fall within the selected price range. |
+| 3 | Sorting displays products in the wrong order | Medium | High | Sorting depends on products being arranged correctly by price. Incorrect ordering could make it difficult for shoppers to compare prices. | Search for products in ascending and descending order of price and verify how the products are displayed. |
+| 4 | Out-of-stock products appear without being clearly identified | Medium | High | Shoppers may assume displayed products are available if stock information is missing or unclear. This needs verification through testing. | Check whether out-of-stock products are displayed and whether their availability is clearly identified. |
+| 5 | Products are not categorised or assigned to incorrect categories | Medium | Medium | Incorrect category assignments could prevent shoppers from finding products when browsing. The likelihood needs verification through category testing. | Check that products are assigned to the correct category and that no products are left uncategorised. |
+| 6 | Search and price range interaction produces incorrect results | Medium | Medium | Testing has confirmed that applying a price range before searching does not work correctly, while applying it after searching works. | Search for a product and observe whether the price range changes to reflect the search results. |
+| 7 | Searching with uppercase or lowercase letters produces inconsistent results | Medium | Medium | Search behaviour may depend on how search terms are entered. Case sensitivity has not yet been fully established. | Search for the same product using uppercase, lowercase and mixed-case letters and compare the results. |
+| 8 | Searching for a product that does not exist displays an unclear response | Medium | Low | Shoppers may not understand why no products appear if the application does not provide a clear message. | Search for a product that does not exist and verify that a clear no-results message appears. |
 
 ## 5. Scenarios
 
@@ -52,7 +53,7 @@ The following scenarios will be used to verify product search, price filtering, 
 
 | **ID** | **Scenario** | **Expected Result** | **Expected Result Source** | **Automated/Manual Testing** | **Actual Results** | **Execution Results** | **Evidence** |
 |---|---|---|---|---|---|---|---|
-| TS-001 | Search using the full name of an existing product. | The matching product should be displayed. | The brief | Automated | Matching products are displayed. | Pass | |
+| TS-001 | Search using the full name of an existing product. | The matching product should be displayed. | Assumption| Automated | Matching products are displayed. | Pass | |
 | TS-002 | Search using part of an existing product name. | Products matching the partial search term are displayed. | Product Owner answer | Automated | Products matching the partial search term are displayed. | Pass | |
 | TS-003 | Search using a lowercase product name. | Matching products are displayed regardless of letter casing. | Product Owner answer | Automated | Matching products are displayed regardless of letter casing. | Pass | |
 | TS-004 | Search using an uppercase product name. | Matching products are displayed regardless of letter casing. | Product Owner answer | Automated | Matching products are displayed regardless of letter casing. | Pass | |
@@ -61,14 +62,14 @@ The following scenarios will be used to verify product search, price filtering, 
 | TS-007 | Filter products using a valid minimum and maximum price. | Only products within the selected price range are displayed. | The brief | Manual | Products within the selected price range are displayed. | Pass | TS-007.png |
 | TS-008 | Set a minimum price higher than the maximum price. | The minimum and maximum price values should automatically swap, so the lower value becomes the minimum and the higher value becomes the maximum. | Assumption – awaiting Product Owner confirmation | Manual | The minimum and maximum price values automatically swap. | Pass | TS-008.png |
 | TS-009 | Filter using a price range where no products exist. | No products are displayed, and the application handles the empty result correctly. | Product Owner answer | Manual | No products are displayed. | Pass | TS-009.png |
-| TS-010 | Set the maximum price to the lowest available product price. | Products within the selected price range are displayed. | The brief | Manual | The product within the selected range is displayed. | Pass | TS-010.png |
+| TS-010 | Set the maximum price to the lowest available product price. | Products within the selected price range are displayed. | Assumption | Manual | The product within the selected range is displayed. | Pass | TS-010.png |
 | TS-006 | Sort products by price from lowest to highest. | Products are displayed in ascending order of price. | The brief | Automated | Products are displayed in ascending order of price. | Pass | |
 | TS-012 | Sort products by price from highest to lowest. | Products are displayed in descending order of price. | The brief | Manual | Products are displayed in descending order of price. | Pass | TS-012.png |
 | TS-013 | Sort product names from A–Z. | Products are displayed in alphabetical ascending order. | The brief | Manual | Products are displayed in alphabetical ascending order. | Pass | TS-013.png |
 | TS-014 | Sort product names from Z–A. | Products are displayed in alphabetical descending order. | The brief | Manual | Products are displayed in alphabetical descending order. | Pass | TS-014.png |
 | TS-015 | Sort products where two or more products have the same price. | Products with equal prices are displayed without being excluded or incorrectly reordered. | Tester assumption – pending Product Owner confirmation | Manual | Products with equal prices are displayed without being excluded and are correctly ordered. | Pass | TS-015.png |
 | TS-016 | Browse the catalogue containing an out-of-stock product. | The out-of-stock product appears in the catalogue. | Assumption – awaiting Product Owner confirmation | Manual | The out-of-stock product appears in the catalogue. | Pass | TS-016.png |
-| TS-017 | Select a category and inspect the displayed products. | No products unrelated to the selected category are displayed. | The brief | Manual | Some displayed products are not related to the selected category. | Fail | TS-017.png |
+| TS-017 | Select a category and inspect the displayed products. | No products unrelated to the selected category are displayed. | Assumption| Manual | Some displayed products are not related to the selected category. | Fail | TS-017.png |
 | TS-018 | Select a category containing no products. | A clear message is displayed when a category has no products. | Product Owner answer | Manual | No products are displayed, and a clear message appears. | Pass | TS-018.png |
 | TS-019 | Clear the selected category filter. | Products from all categories are displayed. | Product Owner answer | Manual | Products from all categories are displayed. | Pass | TS-019.png |
 | TS-020 | Navigate to page two and change sorting from lowest to highest price. | Products are displayed according to the selected price sorting order. | Assumption – awaiting Product Owner confirmation | Manual | Products are displayed according to the selected price sorting order. | Pass | TS-020.png |

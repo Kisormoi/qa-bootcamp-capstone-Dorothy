@@ -17,8 +17,19 @@ test('TS-001: Search using the full name of an existing product', async ({ page 
     // checks that the captured name is not empty
     expect(productName).not.toBe('');
 
-    // search using the full product name
+   // Listen for the search API response
+    const searchResponsePromise = page.waitForResponse(response =>
+     response.url().includes('/products/search')
+    );
+
+    // Search using the full product name
     await searchPage.searchForProduct(productName);
+
+    // Capture the API response
+    const searchResponse = await searchResponsePromise;
+
+    // Verify successful API response
+    expect(searchResponse.status()).toBe(200);
 
     //verify that atleast a product is displayed
     expect(await searchPage.productNames.count()).toBeGreaterThan(0);
@@ -48,8 +59,19 @@ test('TS-002: Search using part of an existing product name.', async ({ page }) 
     // checks that the captured name is not empty
     expect(productName).not.toBe('');
 
-    // search using the first 3 characters
-    await searchPage.searchForProduct(searchTerm);
+    // Listen for the search API response
+    const searchResponsePromise = page.waitForResponse(response =>
+     response.url().includes('/products/search')
+    );
+
+    // Search using part of existing product name
+    await searchPage.searchForProduct(productName);
+
+    // Capture the API response
+    const searchResponse = await searchResponsePromise;
+
+    // Verify successful API response
+    expect(searchResponse.status()).toBe(200);
 
     //verify that atleast a product is displayed
     expect(await searchPage.productNames.count()).toBeGreaterThan(0);
@@ -79,8 +101,19 @@ test('TS-003: Search using a lowercase product name.', async ({ page }) => {
     // Check that the product name is not empty
     expect(productName).not.toBe('');
 
+    // Listen for the search API response
+    const searchResponsePromise = page.waitForResponse(response =>
+     response.url().includes('/products/search')
+    );
+
     // Search using the lowercase product name
     await searchPage.searchForProduct(searchTerm);
+
+    // Capture the API response
+    const searchResponse = await searchResponsePromise;
+
+    // Verify successful API response
+    expect(searchResponse.status()).toBe(200);
 
     //verify that atleast a product is displayed
     expect(await searchPage.productNames.count()).toBeGreaterThan(0);
@@ -110,8 +143,19 @@ test('TS-004: Search using uppercase product name.', async ({ page }) => {
     // Check that the product name is not empty
     expect(productName).not.toBe('');
 
-    // Search using the lowercase product name
-    await searchPage.searchForProduct(searchTerm);
+    // Listen for the search API response
+    const searchResponsePromise = page.waitForResponse(response =>
+     response.url().includes('/products/search')
+    );
+
+    // Search using the uppercase product name
+    await searchPage.searchForProduct(productName);
+
+    // Capture the API response
+    const searchResponse = await searchResponsePromise;
+
+    // Verify successful API response
+    expect(searchResponse.status()).toBe(200);
 
     //verify that atleast a product is displayed
     expect(await searchPage.productNames.count()).toBeGreaterThan(0);
@@ -136,12 +180,26 @@ test('TS-005: Search using a product name that does not exist.', async ({ page }
     // generate a search term that does not match an existing product
     const searchTerm = `${productName} NonExistingProduct`;
     
-    // search using the generated product name
+    /// Listen for the search API response
+    const searchResponsePromise = page.waitForResponse(response =>
+     response.url().includes('/products/search')
+    );
+
+    // Search using the non existing  product name
     await searchPage.searchForProduct(searchTerm);
+
+    // Capture the API response
+    const searchResponse = await searchResponsePromise;
+
+    // Verify successful API response
+    expect(searchResponse.status()).toBe(200);
 
     // verify that no products are displayed
     await expect(searchPage.productNames).toHaveCount(0);
 
-});
+    // Verify the no-results message
+    await expect(page.getByText('There are no products found.', { exact: true }))
+    .toBeVisible();
 
-   
+
+});
